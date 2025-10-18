@@ -1,0 +1,207 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "NewSeen API Documentation",
+    "version": "1.0.0",
+    "description": "Dokumentasi API untuk aplikasi NewSeen (Articles, Users, Categories, Likes)"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000/api",
+      "description": "Local API server"
+    }
+  ],
+  "paths": {
+    "/articles": {
+      "get": {
+        "summary": "Tampilkan semua artikel",
+        "tags": ["Articles"],
+        "responses": {
+          "200": {
+            "description": "Daftar artikel berhasil ditampilkan"
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah artikel baru",
+        "tags": ["Articles"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "content": { "type": "string" },
+                  "author_id": { "type": "integer" }
+                },
+                "required": ["title", "content", "author_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Artikel berhasil dibuat"
+          }
+        }
+      }
+    },
+    "/articles/{id}": {
+      "get": {
+        "summary": "Tampilkan artikel berdasarkan ID",
+        "tags": ["Articles"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Artikel ditemukan" },
+          "404": { "description": "Artikel tidak ditemukan" }
+        }
+      },
+      "put": {
+        "summary": "Perbarui artikel berdasarkan ID",
+        "tags": ["Articles"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "content": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Artikel berhasil diperbarui" }
+        }
+      },
+      "delete": {
+        "summary": "Hapus artikel berdasarkan ID",
+        "tags": ["Articles"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Artikel berhasil dihapus" }
+        }
+      }
+    },
+
+    "/users": {
+      "get": {
+        "summary": "Tampilkan semua user",
+        "tags": ["Users"],
+        "responses": {
+          "200": { "description": "Daftar user ditampilkan" }
+        }
+      },
+      "post": {
+        "summary": "Tambah user baru",
+        "tags": ["Users"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["name", "email", "password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User berhasil dibuat" }
+        }
+      }
+    },
+
+    "/categories": {
+      "get": {
+        "summary": "Tampilkan semua kategori",
+        "tags": ["Categories"],
+        "responses": {
+          "200": { "description": "Daftar kategori ditampilkan" }
+        }
+      },
+      "post": {
+        "summary": "Tambah kategori baru",
+        "tags": ["Categories"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" }
+                },
+                "required": ["name"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Kategori berhasil dibuat" }
+        }
+      }
+    },
+
+    "/likes": {
+      "get": {
+        "summary": "Tampilkan semua like",
+        "tags": ["Likes"],
+        "responses": {
+          "200": { "description": "Daftar like ditampilkan" }
+        }
+      },
+      "post": {
+        "summary": "Tambah like baru",
+        "tags": ["Likes"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": { "type": "integer" },
+                  "article_id": { "type": "integer" }
+                },
+                "required": ["user_id", "article_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Like berhasil dibuat" }
+        }
+      }
+    }
+  }
+}
